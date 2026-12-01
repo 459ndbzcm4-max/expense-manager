@@ -59,7 +59,7 @@ const KEY='expenseManagerAdvanced.v2';
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
-const money=n=>new Intl.NumberFormat('ar-JO',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
+const money=n=>{const parts=new Intl.NumberFormat('ar-JO',{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:true}).formatToParts(Number(n)||0);return parts.map(p=>p.type==='group'?',':p.type==='decimal'?'.':p.value).join('');};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fresh=()=>({version:2,wallets:[],accounts:[],transactions:[],transfers:[],debts:[],payments:[],audit:[]});
 let data=fresh(),dirty=false,filter={from:'',to:''},reportCache={};
